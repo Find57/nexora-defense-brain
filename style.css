@@ -330,3 +330,46 @@ footer {
   color: #ff526b;
 }
 
+/* NEXORA EARLY WARNING CENTER */
+
+.warning-center {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #111b30, #070b16);
+  border: 1px solid #684b28;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.warning-center h2 {
+  font-size: 23px;
+  letter-spacing: 2px;
+  margin: 18px 0 25px;
+}
+
+#warning-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #1b1b20;
+  border: 1px solid #72552b;
+  color: #ffbf55;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.warning-indicator {
+  color: #ffbf55;
+  font-size: 18px;
+  animation: blink 1.5s infinite;
+}
+
+.warning-center .simulation-note {
+  text-align: center;
+}
+
+
