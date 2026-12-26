@@ -150,3 +150,60 @@ footer {
   letter-spacing: 3px;
   padding: 35px 10px;
 }
+
+/* NEXORA BANK NETWORK */
+
+.bank-network {
+  max-width: 1000px;
+  margin: 70px auto;
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(145deg, #0b1930, #050a16);
+  border: 1px solid #16466a;
+  border-radius: 20px;
+}
+
+.bank-network h2 {
+  font-size: 32px;
+  letter-spacing: 4px;
+  margin: 15px 0;
+}
+
+.bank-network > p:not(.eyebrow) {
+  color: #91a5c0;
+  font-size: 13px;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.bank-node {
+  padding: 25px 10px;
+  background: #101f38;
+  border: 1px solid #1a5277;
+  border-radius: 12px;
+  color: #35dfff;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 0 15px #087ebd22;
+  transition: 0.3s;
+}
+
+.bank-node:hover {
+  border-color: #35dfff;
+  box-shadow: 0 0 25px #16bfff66;
+  transform: translateY(-5px);
+}
+
+.bank-node span {
+  display: block;
+  color: #38e8b0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
