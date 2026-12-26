@@ -1,3 +1,6 @@
+
+/* NEXORA TECHNOLOGIES - MAIN DESIGN */
+
 * {
   margin: 0;
   padding: 0;
@@ -64,7 +67,7 @@ h1 span {
   letter-spacing: 1px;
 }
 
-/* NEXORA MODULES */
+/* CYBER MODULES */
 
 .modules {
   display: grid;
@@ -81,6 +84,7 @@ h1 span {
   padding: 28px 20px;
   text-align: left;
   transition: 0.3s;
+  cursor: pointer;
 }
 
 .modules article:hover {
@@ -102,15 +106,7 @@ h1 span {
   line-height: 1.6;
 }
 
-footer {
-  text-align: center;
-  color: #526781;
-  font-size: 10px;
-  letter-spacing: 3px;
-  padding: 35px 10px;
-}
-
-/* NEXORA BANK NETWORK */
+/* BANK NETWORK */
 
 .bank-network {
   max-width: 1000px;
@@ -141,6 +137,8 @@ footer {
 }
 
 .bank-node {
+  position: relative;
+  overflow: hidden;
   padding: 25px 10px;
   background: #101f38;
   border: 1px solid #1a5277;
@@ -167,174 +165,71 @@ footer {
   margin-top: 12px;
 }
 
-/* NEXORA SECURITY INTELLIGENCE */
+/* BANK CONNECTION EFFECT */
 
-.intelligence-panel {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 30px 22px;
-  background: linear-gradient(145deg, #0b1930, #050a16);
-  border: 1px solid #174b70;
-  border-radius: 20px;
-  text-align: left;
-}
-
-.intelligence-panel h2 {
-  color: #ffffff;
-  font-size: 23px;
-  margin: 18px 0;
-  letter-spacing: 2px;
-}
-
-.monitor-status {
-  color: #38e8b0;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.pulse-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background: #38e8b0;
-  border-radius: 50%;
-  margin-right: 8px;
-  box-shadow: 0 0 12px #38e8b0;
-  animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.25;
-  }
-}
-
-.event {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 17px 12px;
-  margin-top: 10px;
-  background: #101f38;
-  border: 1px solid #1a3553;
-  border-radius: 9px;
-  color: #d7e8ff;
-  font-size: 12px;
-}
-
-.event-safe {
-  color: #38e8b0;
-}
-
-.event-warning {
-  color: #ffbf55;
-}
-
-.event-danger {
-  color: #ff526b;
-}
-
-/* NEXORA RISK INTELLIGENCE */
-
-.risk-dashboard {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 30px 22px;
-  text-align: center;
-  background: linear-gradient(145deg, #101d36, #050a16);
-  border: 1px solid #235078;
-  border-radius: 20px;
-}
-
-.risk-dashboard h2 {
-  margin: 15px 0;
-  letter-spacing: 3px;
-}
-
-.risk-score {
-  font-size: 75px;
-  font-weight: 900;
-  color: #35dfff;
-  text-shadow: 0 0 25px #16bfff;
-  margin: 20px;
-}
-
-.risk-meter {
-  width: 100%;
-  max-width: 500px;
-  height: 12px;
-  margin: 20px auto;
-  background: #1a2b43;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-#risk-fill {
-  width: 0%;
-  height: 100%;
+.bank-node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 2px;
   background: #35dfff;
-  border-radius: 20px;
-  transition: width 0.7s ease, background 0.7s ease;
+  box-shadow: 0 0 15px #35dfff;
+  animation: dataFlow 3s linear infinite;
 }
 
-#risk-label {
-  color: #38e8b0;
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin-top: 18px;
+.bank-node:nth-child(2)::before {
+  animation-delay: 0.5s;
 }
 
-.simulation-note {
-  color: #758ba8;
-  font-size: 10px;
-  margin-top: 15px;
-  letter-spacing: 1px;
+.bank-node:nth-child(3)::before {
+  animation-delay: 1s;
 }
 
-/* NEXORA EARLY WARNING CENTER */
-
-.warning-center {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 30px 22px;
-  background: linear-gradient(145deg, #111b30, #070b16);
-  border: 1px solid #684b28;
-  border-radius: 20px;
-  text-align: left;
+.bank-node:nth-child(4)::before {
+  animation-delay: 1.5s;
 }
 
-.warning-center h2 {
-  font-size: 23px;
-  letter-spacing: 2px;
-  margin: 18px 0 25px;
+.bank-node:nth-child(5)::before {
+  animation-delay: 2s;
 }
 
-#warning-message {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 20px;
-  border-radius: 10px;
-  background: #1b1b20;
-  border: 1px solid #72552b;
-  color: #ffbf55;
-  font-size: 12px;
-  letter-spacing: 1px;
-  line-height: 1.6;
+@keyframes dataFlow {
+  from { left: -60%; }
+  to { left: 110%; }
 }
 
-.warning-indicator {
-  color: #ffbf55;
-  font-size: 18px;
-  animation: blink 1.5s infinite;
-}
+/* BANK DETAILS */
 
-.warning-center .simulation-note {
+.bank-details {
+  margin: 25px auto;
+  padding: 22px;
+  max-width: 600px;
+  background: #101f38;
+  border: 1px solid #35dfff;
+  border-radius: 12px;
   text-align: center;
 }
 
-/* NEXORA INTELLIGENCE HUB */
+.bank-details h3 {
+  color: #35dfff;
+  margin-bottom: 12px;
+}
+
+.bank-details p {
+  color: #b5c8df;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.bank-details span {
+  color: #38e8b0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* CIRCULAR INTELLIGENCE HUB - KEEP */
 
 .intelligence-hub {
   margin: 45px auto 10px;
@@ -399,75 +294,208 @@ footer {
   }
 }
 
-/* BANK NETWORK CONNECTION EFFECT */
+/* RISK DASHBOARD */
 
-.bank-node {
-  position: relative;
+.risk-dashboard {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 22px;
+  text-align: center;
+  background: linear-gradient(145deg, #101d36, #050a16);
+  border: 1px solid #235078;
+  border-radius: 20px;
+}
+
+.risk-dashboard h2 {
+  margin: 15px 0;
+  letter-spacing: 3px;
+}
+
+.risk-score {
+  font-size: 75px;
+  font-weight: 900;
+  color: #35dfff;
+  text-shadow: 0 0 25px #16bfff;
+  margin: 20px;
+}
+
+.risk-meter {
+  width: 100%;
+  max-width: 500px;
+  height: 12px;
+  margin: 20px auto;
+  background: #1a2b43;
+  border-radius: 20px;
   overflow: hidden;
 }
 
-.bank-node::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 2px;
+#risk-fill {
+  width: 0%;
+  height: 100%;
   background: #35dfff;
-  box-shadow: 0 0 15px #35dfff;
-  animation: dataFlow 3s linear infinite;
+  border-radius: 20px;
+  transition: width 0.7s ease, background 0.7s ease;
 }
 
-.bank-node:nth-child(2)::before {
-  animation-delay: 0.5s;
+#risk-label {
+  color: #38e8b0;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 18px;
 }
 
-.bank-node:nth-child(3)::before {
-  animation-delay: 1s;
+.simulation-note {
+  color: #758ba8;
+  font-size: 10px;
+  margin-top: 15px;
+  letter-spacing: 1px;
 }
 
-.bank-node:nth-child(4)::before {
-  animation-delay: 1.5s;
+/* SECURITY ACTIVITY MONITOR */
+
+.intelligence-panel {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #0b1930, #050a16);
+  border: 1px solid #174b70;
+  border-radius: 20px;
+  text-align: left;
 }
 
-.bank-node:nth-child(5)::before {
-  animation-delay: 2s;
+.intelligence-panel h2 {
+  color: #ffffff;
+  font-size: 23px;
+  margin: 18px 0;
+  letter-spacing: 2px;
 }
 
-@keyframes dataFlow {
-  from {
-    left: -60%;
-  }
-  to {
-    left: 110%;
-  }
+.monitor-status {
+  color: #38e8b0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
 }
 
-/* BANK DETAILS PANEL */
+.pulse-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #38e8b0;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 12px #38e8b0;
+  animation: blink 1.5s infinite;
+}
 
-.bank-details {
-  margin: 25px auto;
-  padding: 22px;
-  max-width: 600px;
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+.event {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 12px;
+  margin-top: 10px;
   background: #101f38;
-  border: 1px solid #35dfff;
-  border-radius: 12px;
+  border: 1px solid #1a3553;
+  border-radius: 9px;
+  color: #d7e8ff;
+  font-size: 12px;
+}
+
+.event-safe { color: #38e8b0; }
+.event-warning { color: #ffbf55; }
+.event-danger { color: #ff526b; }
+
+/* EARLY WARNING CENTER */
+
+.warning-center {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #111b30, #070b16);
+  border: 1px solid #684b28;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.warning-center h2 {
+  font-size: 23px;
+  letter-spacing: 2px;
+  margin: 18px 0 25px;
+}
+
+#warning-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #1b1b20;
+  border: 1px solid #72552b;
+  color: #ffbf55;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.warning-indicator {
+  color: #ffbf55;
+  font-size: 18px;
+  animation: blink 1.5s infinite;
+}
+
+.warning-center .simulation-note {
   text-align: center;
 }
 
-.bank-details h3 {
-  color: #35dfff;
-  margin-bottom: 12px;
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: #526781;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 35px 10px;
 }
 
-.bank-details p {
-  color: #b5c8df;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
+/* MOBILE RESPONSIVE */
 
-.bank-details span {
-  color: #38e8b0;
-  font-size: 9px;
-  letter-spacing: 2px;
+@media (max-width: 600px) {
+  header {
+    padding: 20px 5%;
+  }
+
+  .logo {
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .status {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  main {
+    padding: 45px 5% 30px;
+  }
+
+  .bank-network h2 {
+    font-size: 25px;
+  }
+
+  .risk-score {
+    font-size: 60px;
+  }
+
+  .intelligence-panel h2,
+  .warning-center h2 {
+    font-size: 18px;
+  }
+
+  .event {
+    font-size: 10px;
+  }
 }
