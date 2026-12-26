@@ -630,3 +630,56 @@ footer {
     opacity: 0.4;
   }
 }
+// NEXORA BANK INTELLIGENCE PROFILES
+
+const bankProfiles = [
+  {
+    name: "BANK 01",
+    status: "NORMAL ACTIVITY",
+    risk: 5,
+    details: "No unusual activity detected in this simulated bank."
+  },
+  {
+    name: "BANK 02",
+    status: "SUSPICIOUS LOGIN",
+    risk: 55,
+    details: "Multiple failed login attempts and unusual location detected."
+  },
+  {
+    name: "BANK 03",
+    status: "UNUSUAL TRANSFER",
+    risk: 30,
+    details: "An unusual simulated transfer pattern requires review."
+  },
+  {
+    name: "BANK 04",
+    status: "NETWORK SCAN",
+    risk: 45,
+    details: "Unusual network scanning activity detected in simulation."
+  },
+  {
+    name: "BANK 05",
+    status: "HIGH RISK ACTIVITY",
+    risk: 100,
+    details: "Multiple suspicious indicators require immediate review."
+  }
+];
+
+document.querySelectorAll(".bank-node")
+  .forEach((bank, index) => {
+
+    bank.addEventListener("click", () => {
+
+      const profile = bankProfiles[index];
+
+      if (!profile) return;
+
+      document.getElementById("selected-bank").textContent =
+        profile.name;
+
+      document.getElementById("bank-information").textContent =
+        profile.details + " Risk Score: " + profile.risk + "/100";
+
+    });
+
+  });
