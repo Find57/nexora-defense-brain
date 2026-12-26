@@ -500,13 +500,40 @@ footer {
   }
 }
 
-/* NEXORA CIRCULAR LOGO ROTATION */
+/* NEXORA AI SEARCH SCANNER */
 
 .hub-core {
-  animation: nexoraRotate 8s linear infinite;
+  position: relative;
+  overflow: hidden;
+  animation: hubPulse 2s infinite alternate;
 }
 
-@keyframes nexoraRotate {
+.hub-core::after {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #35dfff66,
+    #35dfff,
+    transparent
+  );
+  transform-origin: left center;
+  animation: scannerSearch 2s linear infinite;
+  pointer-events: none;
+}
+
+.hub-core span,
+.hub-core small {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes scannerSearch {
   from {
     transform: rotate(0deg);
   }
@@ -514,4 +541,3 @@ footer {
     transform: rotate(360deg);
   }
 }
-
