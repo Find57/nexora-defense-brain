@@ -64,48 +64,7 @@ h1 span {
   letter-spacing: 1px;
 }
 
-.brain {
-  width: 210px;
-  height: 210px;
-  margin: 55px auto;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.core {
-  width: 105px;
-  height: 105px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  font-weight: bold;
-  color: #ffffff;
-  background: radial-gradient(circle, #176fbd, #06152e);
-  box-shadow: 0 0 35px #16bfff, 0 0 85px #075baf;
-}
-
-.orbit {
-  position: absolute;
-  border: 1px solid #25cfff;
-  border-radius: 50%;
-  width: 175px;
-  height: 175px;
-  animation: rotate 9s linear infinite;
-}
-
-.orbit-two {
-  width: 205px;
-  height: 125px;
-  transform: rotate(55deg);
-  border-color: #865bff;
-  animation-duration: 12s;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
+/* NEXORA MODULES */
 
 .modules {
   display: grid;
@@ -191,6 +150,7 @@ footer {
   font-weight: bold;
   box-shadow: 0 0 15px #087ebd22;
   transition: 0.3s;
+  cursor: pointer;
 }
 
 .bank-node:hover {
@@ -245,7 +205,9 @@ footer {
 }
 
 @keyframes blink {
-  50% { opacity: 0.25; }
+  50% {
+    opacity: 0.25;
+  }
 }
 
 .event {
@@ -267,6 +229,10 @@ footer {
 
 .event-warning {
   color: #ffbf55;
+}
+
+.event-danger {
+  color: #ff526b;
 }
 
 /* NEXORA RISK INTELLIGENCE */
@@ -326,10 +292,6 @@ footer {
   letter-spacing: 1px;
 }
 
-.event-danger {
-  color: #ff526b;
-}
-
 /* NEXORA EARLY WARNING CENTER */
 
 .warning-center {
@@ -371,6 +333,7 @@ footer {
 .warning-center .simulation-note {
   text-align: center;
 }
+
 /* NEXORA INTELLIGENCE HUB */
 
 .intelligence-hub {
@@ -435,6 +398,7 @@ footer {
     box-shadow: 0 0 40px #16bfff, inset 0 0 25px #16bfff66;
   }
 }
+
 /* BANK NETWORK CONNECTION EFFECT */
 
 .bank-node {
@@ -455,7 +419,7 @@ footer {
 }
 
 .bank-node:nth-child(2)::before {
-  animation-delay: .5s;
+  animation-delay: 0.5s;
 }
 
 .bank-node:nth-child(3)::before {
@@ -471,9 +435,14 @@ footer {
 }
 
 @keyframes dataFlow {
-  from { left: -60%; }
-  to { left: 110%; }
+  from {
+    left: -60%;
+  }
+  to {
+    left: 110%;
+  }
 }
+
 /* BANK DETAILS PANEL */
 
 .bank-details {
@@ -502,62 +471,3 @@ footer {
   font-size: 9px;
   letter-spacing: 2px;
 }
-
-.bank-node {
-  cursor: pointer;
-}
-: 1px dashed #8af5ff;
-
-// NEXORA BANK INTELLIGENCE PROFILES
-
-const bankProfiles = [
-  {
-    name: "BANK 01",
-    status: "NORMAL ACTIVITY",
-    risk: 5,
-    details: "No unusual activity detected in this simulated bank."
-  },
-  {
-    name: "BANK 02",
-    status: "SUSPICIOUS LOGIN",
-    risk: 55,
-    details: "Multiple failed login attempts and unusual location detected."
-  },
-  {
-    name: "BANK 03",
-    status: "UNUSUAL TRANSFER",
-    risk: 30,
-    details: "An unusual simulated transfer pattern requires review."
-  },
-  {
-    name: "BANK 04",
-    status: "NETWORK SCAN",
-    risk: 45,
-    details: "Unusual network scanning activity detected in simulation."
-  },
-  {
-    name: "BANK 05",
-    status: "HIGH RISK ACTIVITY",
-    risk: 100,
-    details: "Multiple suspicious indicators require immediate review."
-  }
-];
-
-document.querySelectorAll(".bank-node")
-  .forEach((bank, index) => {
-
-    bank.addEventListener("click", () => {
-
-      const profile = bankProfiles[index];
-
-      if (!profile) return;
-
-      document.getElementById("selected-bank").textContent =
-        profile.name;
-
-      document.getElementById("bank-information").textContent =
-        profile.details + " Risk Score: " + profile.risk + "/100";
-
-    });
-
-  });
