@@ -172,3 +172,23 @@ function runDetection() {
 }
 
 setInterval(runDetection, 5000);
+// NEXORA BANK INTERACTION
+
+document.querySelectorAll(".bank-node")
+  .forEach((bank, index) => {
+
+    bank.addEventListener("click", () => {
+
+      const title = document.getElementById("selected-bank");
+      const info = document.getElementById("bank-information");
+
+      if (title && info) {
+        title.textContent = "BANK " + (index + 1);
+
+        info.textContent =
+          "Simulated bank selected. Security monitoring is currently in demonstration mode.";
+      }
+
+    });
+
+  });
