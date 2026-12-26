@@ -1,4 +1,6 @@
-const brain = document.querySelector(".brain");
+
+// NEXORA DEFENSE BRAIN
+// CORE ANIMATION
 
 const core = document.querySelector(".core");
 
@@ -13,24 +15,116 @@ setInterval(() => {
   }
 }, 50);
 
-// Dashboard module interaction
+// MODULE INTERACTION
+
 document.querySelectorAll(".modules article")
   .forEach((module) => {
-
     module.style.cursor = "pointer";
 
     module.addEventListener("click", () => {
       const title = module.querySelector("h2").textContent;
-
-      alert(
-        title + "\n\nModule interface is under development."
-      );
+      alert(title + "\n\nModule interface is under development.");
     });
-
   });
 
-console.log("NEXORA DEFENSE BRAIN initialized.");
-// NEXORA THREAT DETECTION ENGINE
+// BANK INTELLIGENCE PROFILES
+
+const bankProfiles = [
+  {
+    name: "BANK 01",
+    status: "NORMAL ACTIVITY",
+    risk: 5,
+    details: "No unusual activity detected."
+  },
+  {
+    name: "BANK 02",
+    status: "SUSPICIOUS LOGIN",
+    risk: 55,
+    details: "Multiple failed logins and unusual location."
+  },
+  {
+    name: "BANK 03",
+    status: "UNUSUAL TRANSFER",
+    risk: 30,
+    details: "Unusual simulated transfer pattern."
+  },
+  {
+    name: "BANK 04",
+    status: "NETWORK SCAN",
+    risk: 45,
+    details: "Unusual network scanning activity."
+  },
+  {
+    name: "BANK 05",
+    status: "HIGH RISK ACTIVITY",
+    risk: 100,
+    details: "Multiple suspicious indicators detected."
+  }
+];
+
+let selectedBank = null;
+
+// RISK DASHBOARD
+
+function updateRisk(risk, status) {
+  const score = document.getElementById("risk-score");
+  const fill = document.getElementById("risk-fill");
+  const label = document.getElementById("risk-label");
+
+  const color =
+    risk >= 70 ? "#ff526b" :
+    risk >= 30 ? "#ffbf55" :
+    "#35dfff";
+
+  if (score) score.textContent = risk;
+
+  if (fill) {
+    fill.style.width = risk + "%";
+    fill.style.background = color;
+  }
+
+  if (label) {
+    label.textContent = status;
+    label.style.color = color;
+  }
+}
+
+// BANK SELECTION
+
+document.querySelectorAll(".bank-node")
+  .forEach((bank, index) => {
+    bank.addEventListener("click", () => {
+      const profile = bankProfiles[index];
+      if (!profile) return;
+
+      selectedBank = profile;
+
+      const title = document.getElementById("selected-bank");
+      const info = document.getElementById("bank-information");
+
+      if (title) title.textContent = profile.name;
+
+      if (info) {
+        info.textContent =
+          profile.details + " Risk: " + profile.risk + "/100";
+      }
+
+      updateRisk(profile.risk, profile.status);
+
+      const warning = document.getElementById("warning-text");
+
+      if (warning) {
+        warning.textContent =
+          profile.risk >= 70
+            ? "HIGH RISK: Immediate review recommended."
+            : profile.risk >= 30
+            ? "WARNING: Investigation recommended."
+            : "NO HIGH-RISK ACTIVITY IN THIS SIMULATION.";
+      }
+    });
+  });
+
+// SIMULATED THREAT DETECTION
 
 const eventBox = document.getElementById("security-events");
 
@@ -81,74 +175,31 @@ function runDetection() {
 
   const risk = calculateRisk(event);
 
-  // UPDATE RISK DASHBOARD
+  const status =
+    risk >= 70 ? "HIGH RISK" :
+    risk >= 30 ? "REVIEW" :
+    "NORMAL";
 
-  const scoreDisplay = document.getElementById("risk-score");
-  const riskFill = document.getElementById("risk-fill");
-  const riskLabel = document.getElementById("risk-label");
+  const statusClass =
+    risk >= 70 ? "event-danger" :
+    risk >= 30 ? "event-warning" :
+    "event-safe";
 
-  if (scoreDisplay) {
-    scoreDisplay.textContent = risk;
+  // Do not overwrite a selected bank's dashboard.
+
+  if (!selectedBank) {
+    updateRisk(risk, status);
   }
 
-  if (riskFill) {
-    riskFill.style.width = risk + "%";
-    riskFill.style.background =
-      risk >= 70 ? "#ff526b" :
-      risk >= 30 ? "#ffbf55" :
-      "#35dfff";
-  }
+  const warning = document.getElementById("warning-text");
 
-  if (riskLabel) {
-    riskLabel.textContent =
-      risk >= 70 ? "HIGH RISK DETECTED" :
-      risk >= 30 ? "SUSPICIOUS ACTIVITY — REVIEW" :
-      "LOW RISK — NORMAL ACTIVITY";
-
-    riskLabel.style.color =
-      risk >= 70 ? "#ff526b" :
-      risk >= 30 ? "#ffbf55" :
-      "#38e8b0";
-  }
-
-  let status = "NORMAL";
-  let statusClass = "event-safe";
-
-  if (risk >= 70) {
-    status = "HIGH RISK";
-    statusClass = "event-danger";
-  } else if (risk >= 30) {
-    status = "REVIEW";
-    statusClass = "event-warning";
-  }
-
-  // NEXORA EARLY WARNING SYSTEM
-
-  const warningText = document.getElementById("warning-text");
-  const warningMessage = document.getElementById("warning-message");
-
-  if (warningText && warningMessage) {
-    if (risk >= 70) {
-      warningText.textContent =
-        "HIGH RISK: Immediate security review recommended.";
-
-      warningMessage.style.borderColor = "#ff526b";
-      warningMessage.style.color = "#ff526b";
-
-    } else if (risk >= 30) {
-      warningText.textContent =
-        "WARNING: Suspicious activity requires investigation.";
-
-      warningMessage.style.borderColor = "#ffbf55";
-      warningMessage.style.color = "#ffbf55";
-
-    } else {
-      warningText.textContent =
-        "NO HIGH-RISK ACTIVITY IN CURRENT SIMULATION.";
-
-      warningMessage.style.borderColor = "#38e8b0";
-      warningMessage.style.color = "#38e8b0";
-    }
+  if (!selectedBank && warning) {
+    warning.textContent =
+      risk >= 70
+        ? "HIGH RISK: Immediate review recommended."
+        : risk >= 30
+        ? "WARNING: Suspicious activity requires investigation."
+        : "NO HIGH-RISK ACTIVITY IN CURRENT SIMULATION.";
   }
 
   const row = document.createElement("div");
@@ -168,28 +219,10 @@ function runDetection() {
     eventBox.lastElementChild.remove();
   }
 
-  console.log("NEXORA Risk Score:", risk);
+  console.log("NEXORA simulated risk:", risk);
 }
 
 runDetection();
 setInterval(runDetection, 5000);
-// NEXORA BANK INTERACTION
 
-document.querySelectorAll(".bank-node")
-  .forEach((bank, index) => {
-
-    bank.addEventListener("click", () => {
-
-      const title = document.getElementById("selected-bank");
-      const info = document.getElementById("bank-information");
-
-      if (title && info) {
-        title.textContent = "BANK " + (index + 1);
-
-        info.textContent =
-          "Simulated bank selected. Security monitoring is currently in demonstration mode.";
-      }
-
-    });
-
-  });
+console.log("NEXORA DEFENSE BRAIN initialized.");
