@@ -171,6 +171,7 @@ function runDetection() {
   console.log("NEXORA Risk Score:", risk);
 }
 
+runDetection();
 setInterval(runDetection, 5000);
 // NEXORA BANK INTERACTION
 
