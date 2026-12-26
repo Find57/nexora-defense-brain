@@ -566,3 +566,38 @@ footer {
     margin-top: -8px;
   }
 }
+/* HOLOGRAM NEURAL CONNECTIONS */
+
+.brain-half::before,
+.brain-half::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 2px;
+  background: #8af5ff;
+  box-shadow: 0 0 8px #00dfff;
+  transform: rotate(35deg);
+  animation: neuralPulse 1.5s infinite alternate;
+}
+
+.brain-half::before {
+  top: 30px;
+  left: 12px;
+}
+
+.brain-half::after {
+  top: 60px;
+  left: 18px;
+  transform: rotate(-35deg);
+}
+
+@keyframes neuralPulse {
+  from {
+    opacity: 0.25;
+    box-shadow: 0 0 3px #00dfff;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 14px #00dfff;
+  }
+}
