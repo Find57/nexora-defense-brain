@@ -474,3 +474,35 @@ footer {
   from { left: -60%; }
   to { left: 110%; }
 }
+/* BANK DETAILS PANEL */
+
+.bank-details {
+  margin: 25px auto;
+  padding: 22px;
+  max-width: 600px;
+  background: #101f38;
+  border: 1px solid #35dfff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.bank-details h3 {
+  color: #35dfff;
+  margin-bottom: 12px;
+}
+
+.bank-details p {
+  color: #b5c8df;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.bank-details span {
+  color: #38e8b0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.bank-node {
+  cursor: pointer;
+}
