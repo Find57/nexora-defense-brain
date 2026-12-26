@@ -506,3 +506,63 @@ footer {
 .bank-node {
   cursor: pointer;
 }
+/* NEXORA DIGITAL HOLOGRAM BRAIN */
+
+.hologram-brain {
+  position: absolute;
+  width: 170px;
+  height: 125px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  filter: drop-shadow(0 0 12px #00dfff);
+  animation: brainFloat 3s ease-in-out infinite;
+}
+
+.brain-half {
+  position: absolute;
+  top: 15px;
+  width: 78px;
+  height: 95px;
+  border: 2px solid #27dfff;
+  background:
+    radial-gradient(circle at 35% 30%, #8af5ff 1px, transparent 3px),
+    radial-gradient(circle at 65% 55%, #24cfff 2px, transparent 4px),
+    radial-gradient(circle at 40% 75%, #1a9dff 2px, transparent 4px),
+    linear-gradient(135deg, #075b9c88, #00dfff22);
+  box-shadow: 0 0 15px #00cfff88,
+              inset 0 0 15px #00cfff55;
+}
+
+.brain-half.left {
+  left: 7px;
+  border-radius: 65% 35% 45% 55%;
+  border-right: 1px dashed #8af5ff;
+}
+
+.brain-half.right {
+  right: 7px;
+  border-radius: 35% 65% 55% 45%;
+  border-left: 1px dashed #8af5ff;
+}
+
+.brain-glow {
+  position: absolute;
+  width: 130px;
+  height: 100px;
+  left: 20px;
+  top: 15px;
+  border-radius: 50%;
+  background: #00cfff22;
+  filter: blur(25px);
+}
+
+@keyframes brainFloat {
+  0%, 100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -8px;
+  }
+}
