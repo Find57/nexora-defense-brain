@@ -30,3 +30,86 @@ document.querySelectorAll(".modules article")
   });
 
 console.log("NEXORA DEFENSE BRAIN initialized.");
+// NEXORA THREAT DETECTION ENGINE
+
+const eventBox = document.getElementById("security-events");
+
+const simulatedEvents = [
+  {
+    name: "NORMAL LOGIN",
+    failedLogins: 0,
+    unusualLocation: false,
+    unusualTransfer: false
+  },
+  {
+    name: "SUSPICIOUS LOGIN",
+    failedLogins: 5,
+    unusualLocation: true,
+    unusualTransfer: false
+  },
+  {
+    name: "UNUSUAL TRANSFER",
+    failedLogins: 0,
+    unusualLocation: false,
+    unusualTransfer: true
+  },
+  {
+    name: "HIGH RISK ACTIVITY",
+    failedLogins: 8,
+    unusualLocation: true,
+    unusualTransfer: true
+  }
+];
+
+function calculateRisk(event) {
+  let score = 0;
+
+  score += Math.min(event.failedLogins * 5, 40);
+
+  if (event.unusualLocation) score += 30;
+  if (event.unusualTransfer) score += 30;
+
+  return Math.min(score, 100);
+}
+
+function runDetection() {
+  if (!eventBox) return;
+
+  const event = simulatedEvents[
+    Math.floor(Math.random() * simulatedEvents.length)
+  ];
+
+  const risk = calculateRisk(event);
+
+  let status = "NORMAL";
+  let statusClass = "event-safe";
+
+  if (risk >= 70) {
+    status = "HIGH RISK";
+    statusClass = "event-danger";
+  } else if (risk >= 30) {
+    status = "REVIEW";
+    statusClass = "event-warning";
+  }
+
+  const row = document.createElement("div");
+  row.className = "event";
+
+  const name = document.createElement("span");
+  name.textContent = event.name;
+
+  const result = document.createElement("span");
+  result.className = statusClass;
+  result.textContent = status + " | RISK " + risk;
+
+  row.append(name, result);
+  eventBox.prepend(row);
+
+  while (eventBox.children.length > 8) {
+    eventBox.lastElementChild.remove();
+  }
+
+  console.log("NEXORA Risk Score:", risk);
+}
+
+setInterval(runDetection, 5000);
