@@ -122,6 +122,35 @@ function runDetection() {
     statusClass = "event-warning";
   }
 
+  // NEXORA EARLY WARNING SYSTEM
+
+  const warningText = document.getElementById("warning-text");
+  const warningMessage = document.getElementById("warning-message");
+
+  if (warningText && warningMessage) {
+    if (risk >= 70) {
+      warningText.textContent =
+        "HIGH RISK: Immediate security review recommended.";
+
+      warningMessage.style.borderColor = "#ff526b";
+      warningMessage.style.color = "#ff526b";
+
+    } else if (risk >= 30) {
+      warningText.textContent =
+        "WARNING: Suspicious activity requires investigation.";
+
+      warningMessage.style.borderColor = "#ffbf55";
+      warningMessage.style.color = "#ffbf55";
+
+    } else {
+      warningText.textContent =
+        "NO HIGH-RISK ACTIVITY IN CURRENT SIMULATION.";
+
+      warningMessage.style.borderColor = "#38e8b0";
+      warningMessage.style.color = "#38e8b0";
+    }
+  }
+
   const row = document.createElement("div");
   row.className = "event";
 
