@@ -435,3 +435,42 @@ footer {
     box-shadow: 0 0 40px #16bfff, inset 0 0 25px #16bfff66;
   }
 }
+/* BANK NETWORK CONNECTION EFFECT */
+
+.bank-node {
+  position: relative;
+  overflow: hidden;
+}
+
+.bank-node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 2px;
+  background: #35dfff;
+  box-shadow: 0 0 15px #35dfff;
+  animation: dataFlow 3s linear infinite;
+}
+
+.bank-node:nth-child(2)::before {
+  animation-delay: .5s;
+}
+
+.bank-node:nth-child(3)::before {
+  animation-delay: 1s;
+}
+
+.bank-node:nth-child(4)::before {
+  animation-delay: 1.5s;
+}
+
+.bank-node:nth-child(5)::before {
+  animation-delay: 2s;
+}
+
+@keyframes dataFlow {
+  from { left: -60%; }
+  to { left: 110%; }
+}
