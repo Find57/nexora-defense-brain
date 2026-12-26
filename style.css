@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #030711;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 8%;
+  border-bottom: 1px solid #14243b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.logo span {
+  color: #31dfff;
+  font-size: 10px;
+}
+
+.status {
+  color: #38e8b0;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  text-align: center;
+  padding: 65px 7% 40px;
+}
+
+.eyebrow {
+  color: #36dfff;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 76px);
+  letter-spacing: 5px;
+  margin-top: 18px;
+}
+
+h1 span {
+  color: #35dfff;
+}
+
+.subtitle {
+  color: #8da5c5;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+.brain {
+  width: 210px;
+  height: 210px;
+  margin: 55px auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.core {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  font-weight: bold;
+  color: #ffffff;
+  background: radial-gradient(circle, #176fbd, #06152e);
+  box-shadow: 0 0 35px #16bfff, 0 0 85px #075baf;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #25cfff;
+  border-radius: 50%;
+  width: 175px;
+  height: 175px;
+  animation: rotate 9s linear infinite;
+}
+
+.orbit-two {
+  width: 205px;
+  height: 125px;
+  transform: rotate(55deg);
+  border-color: #865bff;
+  animation-duration: 12s;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.modules article {
+  background: linear-gradient(145deg, #101e35, #070d1b);
+  border: 1px solid #193a5c;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.modules article:hover {
+  border-color: #28dfff;
+  box-shadow: 0 0 25px #087ebd55;
+  transform: translateY(-5px);
+}
+
+.modules h2 {
+  color: #35dfff;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.modules p {
+  color: #91a5c0;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #526781;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 35px 10px;
+}
