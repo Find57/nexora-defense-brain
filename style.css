@@ -601,3 +601,32 @@ footer {
     box-shadow: 0 0 14px #00dfff;
   }
 }
+/* DIGITAL BRAIN PARTICLES */
+
+.brain-particles {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #8af5ff 2px, transparent 3px) 10% 20% / 35px 35px,
+    radial-gradient(circle, #00dfff 2px, transparent 3px) 80% 30% / 40px 40px,
+    radial-gradient(circle, #8af5ff 2px, transparent 3px) 40% 85% / 45px 45px;
+  animation: particleMove 5s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@keyframes particleMove {
+  0% {
+    transform: rotate(0deg) scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(0.9);
+    opacity: 0.4;
+  }
+}
