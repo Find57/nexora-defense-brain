@@ -1,19 +1,5 @@
-
-// NEXORA DEFENSE BRAIN
-// CORE ANIMATION
-
-const core = document.querySelector(".core");
-
-let pulse = 0;
-
-setInterval(() => {
-  pulse++;
-
-  if (core) {
-    core.style.transform =
-      `scale(${1 + Math.sin(pulse * 0.08) * 0.06})`;
-  }
-}, 50);
+// NEXORA TECHNOLOGIES
+// CYBERSECURITY INTELLIGENCE SYSTEM
 
 // MODULE INTERACTION
 
@@ -155,6 +141,8 @@ const simulatedEvents = [
   }
 ];
 
+// RISK CALCULATION
+
 function calculateRisk(event) {
   let score = 0;
 
@@ -165,6 +153,8 @@ function calculateRisk(event) {
 
   return Math.min(score, 100);
 }
+
+// RUN DETECTION
 
 function runDetection() {
   if (!eventBox) return;
@@ -184,8 +174,6 @@ function runDetection() {
     risk >= 70 ? "event-danger" :
     risk >= 30 ? "event-warning" :
     "event-safe";
-
-  // Do not overwrite a selected bank's dashboard.
 
   if (!selectedBank) {
     updateRisk(risk, status);
@@ -218,11 +206,11 @@ function runDetection() {
   while (eventBox.children.length > 8) {
     eventBox.lastElementChild.remove();
   }
-
-  console.log("NEXORA simulated risk:", risk);
 }
+
+// START SIMULATION
 
 runDetection();
 setInterval(runDetection, 5000);
 
-console.log("NEXORA DEFENSE BRAIN initialized.");
+console.log("NEXORA CYBERSECURITY SYSTEM initialized.");
