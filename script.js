@@ -81,6 +81,36 @@ function runDetection() {
 
   const risk = calculateRisk(event);
 
+  // UPDATE RISK DASHBOARD
+
+  const scoreDisplay = document.getElementById("risk-score");
+  const riskFill = document.getElementById("risk-fill");
+  const riskLabel = document.getElementById("risk-label");
+
+  if (scoreDisplay) {
+    scoreDisplay.textContent = risk;
+  }
+
+  if (riskFill) {
+    riskFill.style.width = risk + "%";
+    riskFill.style.background =
+      risk >= 70 ? "#ff526b" :
+      risk >= 30 ? "#ffbf55" :
+      "#35dfff";
+  }
+
+  if (riskLabel) {
+    riskLabel.textContent =
+      risk >= 70 ? "HIGH RISK DETECTED" :
+      risk >= 30 ? "SUSPICIOUS ACTIVITY — REVIEW" :
+      "LOW RISK — NORMAL ACTIVITY";
+
+    riskLabel.style.color =
+      risk >= 70 ? "#ff526b" :
+      risk >= 30 ? "#ffbf55" :
+      "#38e8b0";
+  }
+
   let status = "NORMAL";
   let statusClass = "event-safe";
 
